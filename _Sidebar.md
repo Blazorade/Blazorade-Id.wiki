@@ -1,4 +1,4 @@
 ### Contents
 
 - [Home](./Home)
-- [Getting Started](./Getting-Started.md)
+- [Getting Started](./Getting-Started)
