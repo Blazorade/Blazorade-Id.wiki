@@ -1,3 +1,3 @@
 ### Contents
 
-- [Home](./Home.md)
+- [Home](./Home)
