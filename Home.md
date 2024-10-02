@@ -1,1 +1,1 @@
-Welcome to the Blazorade-Id wiki!
+# Blazorade ID Wiki
