@@ -6,13 +6,9 @@
 
 Blazorade Id is built on two core principles:
 
-- **On-demand token acquisition**
+- **On-demand token acquisition**: Tokens are obtained only when needed for a specific purpose, ensuring minimal consent prompts and scopes that match the task being performed.
 
-  Tokens are obtained only when needed for a specific purpose, ensuring minimal consent prompts and scopes that match the task being performed.
-
-- **Unified programming model**
-
-  The same authentication APIs work across **Blazor Server**, **Blazor WebAssembly** and **.NET MAUI Blazor Hybrid** without platform-specific branching.
+- **Unified programming model**: The same authentication APIs work across **Blazor Server**, **Blazor WebAssembly** and **.NET MAUI Blazor Hybrid** without platform-specific branching.
 
 ## On-Demand Token Acquisition
 
