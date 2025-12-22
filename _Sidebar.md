@@ -1,4 +1,6 @@
 ### Contents
 
 - [Home](./Home)
-- [Getting Started](./Getting-Started)
+- [Getting Started](./GettingStarted)
+- [Samples](./Samples)
+- [Services](./Services)
