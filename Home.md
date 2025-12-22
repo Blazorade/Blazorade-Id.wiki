@@ -1,6 +1,6 @@
 # Blazorade ID
 
-Blazorade ID is an authentication library for Blazor applications that acquires and manages access tokens and identity tokens using the OAuth 2.0 and OpenID Connect protocols. It applies a consistent programming model across Blazor application types so authentication logic can be shared without special handling for each hosting model.
+**Blazorade ID** is an authentication library for Blazor applications that acquires and manages access tokens and identity tokens using the OAuth 2.0 and OpenID Connect protocols. It applies a consistent programming model across Blazor application types so authentication logic can be shared without special handling for each hosting model.
 
 ## Blazorade ID in brief
 
@@ -23,7 +23,7 @@ When an application needs a token for a particular task, Blazorade ID checks whe
 
 The on-demand approach supports fine-grained, task-specific authorization. Applications can offer functionality that not all users are allowed to perform without blocking those users from signing in or using other features. Instead of requiring broad consent up front, Blazorade ID requests only the permissions (scopes) needed for each task at the moment they are needed, allowing a wider audience to use the application while still respecting the authorization boundaries enforced by the identity provider.
 
-On the other hand, if you want to build a more traditional application where users first log in and consent to all scopes needed by the application, you can do that too.
+On the other hand, if you want to build a more traditional application where users first log in and consent to all scopes needed by the application, you can do that too - Just add a login button with a click handler that acquires tokens with all the permissions (scopes) you need.
 
 ## Unified Programming Model
 
@@ -39,19 +39,25 @@ Use Blazorade ID when you want authentication in Blazor to be clear, consistent,
 
 Blazorade ID is a good fit when:
 
-* You want the same authentication model in Blazor Server, Blazor WebAssembly, and Blazor Hybrid
-* You want OAuth 2.0 and OpenID Connect with Entra ID or other compliant IdPs
-* You want sensible defaults that work out of the box, with room to customize later
-* You want clear feedback when authentication fails instead of silent errors
-* You want authentication behavior to be explicit rather than hidden in templates or middleware
+* You are building a Blazor-first application where authorization decisions are made in the Blazor component model
+* You want the same authentication APIs in Blazor Server, Blazor WebAssembly, and .NET MAUI Blazor Hybrid
+* You want to use `<AuthorizeView>`, `[Authorize]`, and related Blazor authorization features driven by `AuthenticationStateProvider`
+* You want OAuth 2.0 and OpenID Connect with Entra ID or other compliant identity providers
+* You want on-demand, task-specific token acquisition instead of broad up-front consent
+* You want authentication behavior to be explicit and inspectable rather than hidden in templates or middleware
+
+When your application needs to call server endpoints or external services, Blazorade ID is designed to acquire access tokens that can be used to call properly protected REST APIs using bearer token authentication.
 
 ## When not to use Blazorade ID
 
-Blazorade ID is not always the best choice.
+Blazorade ID is intentionally scoped to Blazor applications and the Blazor component authorization model. It does not integrate with ASP.NET Core authentication middleware and does not populate `HttpContext.User`.
 
 Consider other options when:
 
-* You want to rely entirely on Microsoft’s built-in Blazor templates and their preconfigured Entra ID authentication setup
-* You prefer authentication to be fully handled by framework infrastructure
-* You depend heavily on ASP.NET Core authentication middleware and cookie-based sessions from the start
-* You are building a very small or short-lived application where flexibility is not important
+* You need end-to-end ASP.NET Core authentication middleware integration, such as cookie-based sessions shared automatically with MVC, Razor Pages, or minimal APIs
+* Your application relies primarily on request-pipeline authorization rather than Blazor component authorization
+* You expect server endpoints to automatically share authentication state with the Blazor UI without explicit bearer token validation
+* You want authentication to be fully handled by framework infrastructure and templates
+* You are building a traditional MVC or Razor Pages application rather than a Blazor-first application
+
+If your application exposes server endpoints, the recommended approach when using Blazorade ID is to protect those endpoints with standard bearer token validation and call them using access tokens acquired by Blazorade ID. Blazorade ID does not issue authentication cookies and does not act as a server-side authentication system.
