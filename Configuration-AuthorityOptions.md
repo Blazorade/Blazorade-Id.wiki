@@ -30,8 +30,26 @@ Whenever you call the [`ITokenService.GetAccessTokensAsync()`](./Services-IToken
 
 ## AuthorizationEndpoint
 
+If you don't specify the `DocumentDiscoveryUri` property, you must configure the authorization endpoint to your IdP. You do that with the `AuthorizationEndpoint` property.
+
+> It is highly recommended to use the `DocumentDiscoveryUri` property, since that includes all endpoint URIs that Blazorade ID requires.
+
 ## TokenEndpoint
+
+If you don't specify the `DocumentDiscoveryUri` property, you must configure the token endpoint to your IdP. You do that with the `TokenEndpoint` property.
+
+> It is highly recommended to use the `DocumentDiscoveryUri` property, since that includes all endpoint URIs that Blazorade ID requires.
 
 ## EndSessionEndpoint
 
+If you don't specify the `DocumentDiscoveryUri` property, you may configure the end session endpoint to your IdP. You do that with the `EndSessionEndpoint` property.
+
+> The `EndSessionEndpoint` is optional. If Blazorade ID cannot figure out the end session endpoint, either from this property or thought the `DocumentDiscoveryUri`, then signing out does not end the user's session with the IdP. It only clears the tokens stored by Blazorade ID.
+
 ## RedirectUri
+
+The URL you want your IdP to redirect your users back to you application after authentication.
+
+This property is optional. If you don't specify it, Blazorade ID will handle the callback from your IdP automatically, as long as you have configured Blazorade.Id as an additional assembly in your routing as described in the [getting started section](./GettingStarted#3-router-assemblies).
+
+If you need to customize the redirect URI for some reason, you can create your own callback page pretty easily with the help of the [`OAuthCallbackHandler`](./Components-OAuthCallbackHandler) component that Blazorade ID provides.
