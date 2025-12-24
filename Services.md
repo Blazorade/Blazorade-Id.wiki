@@ -8,6 +8,7 @@ This page describes the services provided by Blazorade ID, their responsibilitie
 
 - [**Token Service**](./Services-ITokenService) - Acquires, refreshes, and caches tokens from the configured identity provider, invoking the authorization flow when needed and storing tokens via the configured token store for later use.
 - [**Authentication Service**](./Services-IAuthenticationService) - Provides a Blazor-centric abstraction for sign-in and sign-out by creating a claims principal from an identity token, delegating all token acquisition and authentication flow decisions to the token service.
+- [**Http Request Factory**](./Services-IHttpRequestFactory) - Creates [`HttpRequestMessage`](https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage) instances for calling bearer-token protected resources, applying the appropriate authorization details using access tokens acquired and managed by the [token service](./Services-ITokenService).
 - [**Scope Sorter**](./Services-IScopeSorter) - Normalizes and orders requested scopes into a deterministic form to ensure consistent token cache keys and reliable token reuse across requests.
 - [**Token Store**](./Services-ITokenStore) - Persists acquired tokens and related metadata using a configurable storage mechanism, enabling token reuse, expiration checks, and refresh decisions across the application.
 - [**Property Store**](./Services-IPropertyStore) - Stores non-token authentication state and metadata, such as transient values and flow-related properties, independently of token persistence and retrieval.
