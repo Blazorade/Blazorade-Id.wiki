@@ -1,1 +1,1 @@
-# IAuthenticationService Service Interface
+# Authentication Service (IAuthenticationService)
