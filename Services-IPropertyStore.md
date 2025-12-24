@@ -1,0 +1,1 @@
+# IPropertyStore Service Interface
