@@ -20,11 +20,11 @@ The Token Service always attempts to satisfy token requests using existing valid
 
 The ITokenService interface defines the following members:
 
-* `GetAccessTokensAsync(GetTokenOptions? options = null)`
+* `GetAccessTokensAsync`
 
   Returns zero or more access tokens for the current user that satisfy the requested scopes. The method may return cached tokens, refreshed tokens, or newly acquired tokens depending on availability and prompt behavior. The result is an `AccessTokenDictionary` keyed by scope combinations.
 
-* `GetIdentityTokenAsync(GetTokenOptions? options = null)`
+* `GetIdentityTokenAsync`
 
   Returns the identity token representing the currently authenticated user, if available. The method may reuse an existing token, refresh tokens silently, or initiate an authorization flow depending on availability and prompt behavior. If no identity token can be obtained, the method returns null.
 
