@@ -117,7 +117,7 @@ You can of course get the necessary option values from any service that is avail
 {
   "blazorade": {
     "id": {
-      "metadatauri": "https://partuid.ciamlogin.com/partuid.onmicrosoft.com/v2.0/.well-known/openid-configuration",
+      "discoverydocumenturi": "https://yourtenant.ciamlogin.com/yourtenant.onmicrosoft.com/v2.0/.well-known/openid-configuration",
       "clientid": "{Your application Client ID}",
       "scope": "{Default scopes to use in your application}"
     }
@@ -125,4 +125,8 @@ You can of course get the necessary option values from any service that is avail
 }
 ```
 
+The example above assumes that you are using a Microsoft Entra External ID tenant called `yourtenant`.
+
 For details on how to configure Blazorade ID in your application, please refer to the docs for the [`AuthorityOptions` class](./Configuration-AuthorityOptions).
+
+> Note! Blazorade ID does not require any secrets to be stored in the application settings. **DO NOT** store secrets such as client secrets or passwords in the application settings.
