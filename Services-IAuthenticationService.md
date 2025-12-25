@@ -18,12 +18,12 @@ The service focuses on:
 
 ## Members
 
-* `Task<ClaimsPrincipal?> SignInAsync(SignInOptions? options = null)`
+* `SignInAsync`
 
   * Creates a `ClaimsPrincipal` from the current user’s identity token.
   * Returns `null` if an identity token is not available and cannot be acquired.
 
-* `Task SignOutAsync(SignOutOptions? options = null)`
+* `SignOutAsync`
 
   * Signs the user out.
 
