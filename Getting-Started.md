@@ -1,1 +1,0 @@
-Head over to [Getting Started](./GettingStarted) for details on how to get started with Blazorade ID.
