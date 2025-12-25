@@ -125,7 +125,7 @@ You can of course get the necessary option values from any service that is avail
 }
 ```
 
-The example above assumes that you are using a Microsoft Entra External ID tenant called `yourtenant`.
+The example above assumes that you are using a Microsoft Entra External ID tenant called `yourtenant`. See [Configuring Your Application in Microsoft Entra ID](./Configuration-EntraAppReg) for details on how to register your application in Microsoft Entra ID.
 
 For details on how to configure Blazorade ID in your application, please refer to the docs for the [`AuthorityOptions` class](./Configuration-AuthorityOptions).
 
