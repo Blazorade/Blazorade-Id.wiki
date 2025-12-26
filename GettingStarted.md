@@ -108,15 +108,7 @@ Blazorade ID handles all communications with your selected IdP for you. In order
 
 This requires that you add the Blazorade.Id assembly to the router of your application. The router can be defined in different pages depending on how your application has been created, and what type of application you are building. Locate the .razor file that defines the `Router` component. It typically looks something like this.
 
-``` C#
-<Router AppAssembly="typeof(Program).Assembly">
-    <!-- ... -->
-</Router>
-```
-
-Add the Blazorade.Id assembly to the additional assemblies like this.
-
-``` C#
+``` HTML
 @using System.Reflection
 
 @code {
