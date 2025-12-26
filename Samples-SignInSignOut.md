@@ -1,5 +1,7 @@
 # Signing In and Signing Out
 
+> Before trying this sample, please make sure that you have completed the [Getting Started](./GettingStarted) section.
+
 Blazor applications can use the [`AuthorizeView`](https://learn.microsoft.com/aspnet/core/blazor/security/#authorizeview-component) component from the `Microsoft.AspNetCore.Components.Authorization` namespace. This component allows developers to show different content to anonymous users and to users who are logged in. Blazorade ID completely supports this component as shown in the sample below.
 
 ``` HTML
