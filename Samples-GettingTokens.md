@@ -88,4 +88,4 @@ Applications that need to communicate with downstream APIs using access tokens c
 }
 ```
 
-The above sample demonstrates how you use the ITokenService to get one or more access tokens and an identity token that match the given scopes.
+The above sample demonstrates how you use the [`ITokenService`](./Services-ITokenService) to get one or more access tokens and an identity token that match the given scopes.
