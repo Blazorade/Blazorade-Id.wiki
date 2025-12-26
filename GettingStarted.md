@@ -40,36 +40,7 @@ Locate your `_Imports.razor` file. It it typically in the root of your project, 
 @using Blazorade.Id.Components.Pages
 ```
 
-### 3. Router Assemblies
-
-Blazorade ID handles all communications with your selected IdP for you. In order to do this, Blazorade ID publishes a page (`Blazorade.Id.Components.Pages.OAuthCallback`) that is by default configured as the page that your IdP redirects to after authenticating your users at the authorization endpoint.
-
-This requires that you add the Blazorade.Id assembly to the router of your application. The router can be defined in different pages depending on how your application has been created, and what type of application you are building. Locate the .razor file that defines the `Router` component. It typically looks something like this.
-
-``` C#
-<Router AppAssembly="typeof(Program).Assembly">
-    <!-- ... -->
-</Router>
-```
-
-Add the Blazorade.Id assembly to the additional assemblies like this.
-
-``` C#
-@using System.Reflection
-
-@code {
-    Assembly[] assemblies = new Assembly[]
-    {
-        typeof(OAuthCallback).Assembly
-    };
-}
-
-<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="assemblies">
-    <!-- ... -->
-</Router>
-```
-
-### 4. Register Blazorade ID Services
+### 3. Register Blazorade ID Services
 
 Blazorade ID relies heavily on a set of services that are registered in a standard [.NET Dependency Injection](https://learn.microsoft.com/dotnet/core/extensions/dependency-injection) service collection.
 
@@ -95,7 +66,7 @@ builder.Services
 
 The `AddBlazoradeIdServerApplication()` / `AddBlazoradeIdWasmApplication()` methods both return an instance of the `BlazoradeIdBuilder` class. You use this builder instance to further configure your application. You can also use it as a short cut to register your custom service implementations, if you need to customize Blazorade ID.
 
-### 5. Configure Authority Settings
+### 4. Configure Authority Settings
 
 You need to register your Identity Provider (IdP) as an authority with Blazorade ID. You do this by adding options to the same service collection you added the services to above.
 
@@ -130,3 +101,51 @@ The example above assumes that you are using a Microsoft Entra External ID tenan
 For details on how to configure Blazorade ID in your application, please refer to the docs for the [`AuthorityOptions` class](./Configuration-AuthorityOptions).
 
 > Note! Blazorade ID does not require any secrets to be stored in the application settings. **DO NOT** store secrets such as client secrets or passwords in the application settings.
+
+### 5. Router Assemblies
+
+Blazorade ID handles all communications with your selected IdP for you. In order to do this, Blazorade ID publishes a page (`Blazorade.Id.Components.Pages.OAuthCallback`) that is by default configured as the page that your IdP redirects to after authenticating your users at the authorization endpoint.
+
+This requires that you add the Blazorade.Id assembly to the router of your application. The router can be defined in different pages depending on how your application has been created, and what type of application you are building. Locate the .razor file that defines the `Router` component. It typically looks something like this.
+
+``` C#
+<Router AppAssembly="typeof(Program).Assembly">
+    <!-- ... -->
+</Router>
+```
+
+Add the Blazorade.Id assembly to the additional assemblies like this.
+
+``` C#
+@using System.Reflection
+
+@code {
+    Assembly[] assemblies = new Assembly[]
+    {
+        typeof(OAuthCallback).Assembly
+    };
+}
+
+<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="assemblies">
+    <!-- ... -->
+</Router>
+```
+
+#### Blazor Server Applications
+
+For Blazor Server applications, you also need to configure the Blazorade ID assembly as additional assembly in the Razor Component Map for your application. You do this typically in the same file where you register the Blazorade ID services, i.e. the `Program.cs` file above.
+
+Find the code that looks something like this:
+
+``` C#
+app.MapRazorComponents<App>()
+```
+
+Next, add the following line to the mapping.
+
+``` C#
+app.MapRazorComponents<App>()
+    .AddAdditionalAssemblies(typeof(OAuthCallback).Assembly)
+```
+
+The `OAuthCallback` type is found in the `Blazorade.Id.Components.Pages` namespace.
