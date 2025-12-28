@@ -28,6 +28,12 @@ Defines the default scopes that you application will use, in case you acquire to
 
 Whenever you call the [`ITokenService.GetAccessTokensAsync()`](./Services-ITokenService) or [`ITokenService.GetIdentityTokenAsync()`](./Services-ITokenService) and do not explicitly specify the scopes you want to be included in the tokens, the scopes defined here are used.
 
+With Blazorade ID you can request any scopes at runtime when your application needs them. You don't have to specify all the scopes your application might use up-front. That is one of the design principles in Blazorade ID
+
+However, it is still a good idea to specify a basic set of scopes in the configuration for your application. Think of them as a minimal set of scopes that your application can't work without. Try to stick to scopes that do not required admin consent, because that would mean that users who are not allowed to do admin consent cannot use your application at all.
+
+Request scopes that require admin consent in your application when the application needs them.
+
 ## AuthorizationEndpoint
 
 If you don't specify the `DocumentDiscoveryUri` property, you must configure the authorization endpoint to your IdP. You do that with the `AuthorizationEndpoint` property.
