@@ -59,3 +59,15 @@ The URL you want your IdP to redirect your users back to you application after a
 This property is optional. If you don't specify it, Blazorade ID will handle the callback from your IdP automatically, as long as you have configured Blazorade.Id as an additional assembly in your routing as described in the [getting started section](./GettingStarted#3-router-assemblies).
 
 If you need to customize the redirect URI for some reason, you can create your own callback page pretty easily with the help of the [`OAuthCallbackHandler`](./Components-OAuthCallbackHandler) component that Blazorade ID provides.
+
+## EnableSilentAuthorizationCodeFlow
+
+Enables a silent, non-interactive OAuth 2.0 Authorization Code Flow with PKCE to acquire tokens without user-visible prompts.
+
+When enabled, the configured [`IAuthorizationCodeProvider`](./Services-IAuthorizationCodeProvider) implementation may decide to attempt authorization without direct user interaction, typically by reusing an existing authenticated browser session with the identity provider. Whether and when a silent authorization attempt is performed is determined by the provider implementation.
+
+If this is disabled, the configured [`IAuthorizationCodeProvider`](./Services-IAuthorizationCodeProvider) must not attempt silent authorization code flow.
+
+Silent authorization is a best-effort optimization and is subject to browser privacy restrictions, identity provider behavior, and user session state. This option does not use refresh tokens and does not guarantee success. If silent authorization is not possible, the provider will fall back to an interactive authorization flow.
+
+This option is `false` by default.
