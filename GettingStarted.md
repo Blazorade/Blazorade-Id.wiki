@@ -26,6 +26,8 @@ Follow the steps below to configure Blazorade ID in your application.
 
 ### 1. Blazorade ID Nuget Package
 
+> **Framework requirement:** Blazorade.Id 3.x targets .NET 10.0. Applications must target .NET 10 or later to use this major version. The corresponding Blazorade.Id.Core 2.x package also targets .NET 10. Applications that still target .NET 8 must upgrade or continue using an earlier compatible major version.
+
 Add the [Blazorade.Id](https://www.nuget.org/packages/Blazorade.Id/) Nuget package to your Blazor application.
 
 ### 2. @using Statements
